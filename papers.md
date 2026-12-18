@@ -5,7 +5,7 @@ page_id: papers
 index: "03"
 kicker: "Write-ups & reports"
 count_from: papers
-subtitle: "Every one of these is a PDF you can read right here."
+subtitle: "Read what I've done!"
 ---
 {% assign papers = site.data.papers | sort: "year" | reverse %}
 <section class="papers wrap">

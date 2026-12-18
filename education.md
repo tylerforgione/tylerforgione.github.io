@@ -4,7 +4,6 @@ title: Education
 page_id: education
 index: "04"
 kicker: "Academic background"
-subtitle: "Two degrees at McGill: first the mind, now the machine."
 ---
 {% assign ed = site.data.education %}
 <section class="degrees wrap">

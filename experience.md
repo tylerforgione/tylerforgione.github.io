@@ -5,7 +5,7 @@ page_id: experience
 index: "05"
 kicker: "Research & work"
 count_from: experience
-subtitle: "From running psych experiments to shipping full-stack code."
+subtitle: "Work and research experience"
 ---
 <section class="timeline wrap">
   {% for e in site.data.experience %}

@@ -4,7 +4,7 @@ title: CV
 page_id: cv
 index: "06"
 kicker: "Résumé & profiles"
-subtitle: "The one-page version of everything on this site."
+subtitle: "In short:"
 ---
 <section class="cv wrap">
   <a class="cv-download" href="{{ '/assets/pdfs/tyler_forgione_cv.pdf' | relative_url }}" target="_blank" rel="noopener" data-reveal>
