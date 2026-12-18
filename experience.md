@@ -1,38 +1,28 @@
 ---
 layout: page
 title: Experience
-subtitle: "Research and Work"
+page_id: experience
+index: "05"
+kicker: "Research & work"
+count_from: experience
+subtitle: "Work and research experience"
 ---
-
-<div class="card">
-  <h3>Research Assistant — McGill University</h3>
-  <div class="meta-row">
-    <span><strong>Dates:</strong> September 2023 - September 2024</span>
-    <span><strong>Location:</strong> Montréal, QC</span>
-  </div>
-  <ul>
-    <li>Implemented a psychological paradigm to measure time-on-task as it pertains to performance and motivation on boring tasks.</li>
-    <li>Created a web-based game in MERN full stack to measure participants' performance.</li>
-    <li>Wrote undergraduate thesis on the results of this experiment.</li>
-  </ul>
-</div>
-
-<div class="card">
-  <h3>Counsellor — Summit School</h3>
-  <div class="meta-row">
-    <span><strong>Dates:</strong> August 2023</span>
-  </div>
-  <ul>
-    <li>Worked with children with special needs at a day camp during August of 2023.</li>
-  </ul>
-</div>
-
-<div class="card">
-  <h3>Full Stack Developer Intern - Spartakus Technologies</h3>
-  <div class="meta-row">
-    <span><strong>Dates:</strong> May 2026 -</span>
-  </div>
-  <ul>
-    <li></li>
-  </ul>
-</div>
+<section class="timeline wrap">
+  {% for e in site.data.experience %}
+    <article class="job" data-reveal>
+      <div class="job-when mono">
+        <span>{{ e.start }}</span>
+        {% if e.end != e.start %}<span class="job-dash" aria-hidden="true"></span><span>{{ e.end }}</span>{% endif %}
+      </div>
+      <div class="job-main">
+        <h2 class="job-role">{{ e.role }}</h2>
+        <p class="job-org"><em>{{ e.org }}</em>{% if e.location %}<span class="mono">{{ e.location }}</span>{% endif %}</p>
+      </div>
+      <div class="job-points">
+        {% if e.points and e.points.size > 0 %}
+          <ul>{% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</section>

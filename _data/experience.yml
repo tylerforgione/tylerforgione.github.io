@@ -1,0 +1,25 @@
+# Newest first. Leave `points` empty (or remove it) if there's nothing to list yet.
+- role: "Full Stack Developer Intern"
+  org: "Spartakus Technologies"
+  start: "May 2026"
+  end: "Present"
+  location: "Kirkland, QC"
+  points: []
+
+- role: "Research Assistant"
+  org: "Otto Lab, McGill University"
+  start: "Sep 2023"
+  end: "Sep 2024"
+  location: "Montréal, QC"
+  points:
+    - "Implemented a psychological paradigm to measure time-on-task as it pertains to performance and motivation on boring tasks."
+    - "Created a web-based game in MERN full stack to measure participants' performance."
+    - "Wrote undergraduate thesis on the results of this experiment."
+
+- role: "Counsellor"
+  org: "Summit School"
+  start: "Aug 2023"
+  end: "Aug 2023"
+  location: null
+  points:
+    - "Worked with children with special needs at a day camp during August of 2023."

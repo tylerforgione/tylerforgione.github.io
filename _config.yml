@@ -1,9 +1,11 @@
 title: "Tyler Forgione"
-description: "Computer Science & Psychology @ McGill. ML · NLP · Computer Vision · Systems."
+description: "Computer Science @ McGill. Machine learning, computer vision, NLP and sports analytics."
 url: "https://tylerforgione.github.io"
 baseurl: ""
+author: "Tyler Forgione"
 
 markdown: kramdown
+permalink: pretty
 
 # GitHub Pages supports these plugins automatically
 plugins:
@@ -11,16 +13,9 @@ plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
 
-# Keep URLs clean
-permalink: pretty
-
-# Optional: show future-dated posts if you add a blog later
-future: false
-
-# Where your data lives
-collections: {}
-
-# Sass
-sass:
-  sass_dir: assets/css
-  style: compressed
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - assets/pdfs/README.md

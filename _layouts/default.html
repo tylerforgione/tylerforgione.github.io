@@ -1,22 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>
-      {% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}
-    </title>
-    <meta name="description" content="{{ site.description }}" />
-    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+    <meta name="theme-color" content="#EEECE7" />
+    <meta name="view-transition" content="same-origin" />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.remove("no-js");
+        d.classList.add("js");
+        try {
+          var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (!reduce && !sessionStorage.getItem("tf-intro")) d.classList.add("intro");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preload" href="{{ '/assets/fonts/inter-tight.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="{{ '/assets/fonts/jetbrains-mono.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0E0E'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='%23FF4D1C'%3ETF%3C/text%3E%3C/svg%3E" />
     {% seo %}
   </head>
-  <body>
+  <body data-page="{{ page.page_id | default: 'page' }}">
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="intro-curtain" aria-hidden="true">
+      <div class="intro-name">Tyler Forgione</div>
+      <div class="intro-count mono"><span data-intro-count>000</span></div>
+    </div>
+
+    <div class="grid-overlay" aria-hidden="true">
+      {% for i in (1..12) %}<span></span>{% endfor %}
+    </div>
+    <div class="cursor" aria-hidden="true"></div>
+
     {% include navbar.html %}
-    <main>
-      <div class="container">
-        {{ content }}
-        {% include footer.html %}
-      </div>
+
+    <main id="main">
+      {{ content }}
     </main>
+
+    {% include footer.html %}
+
+    <script src="{{ '/assets/js/lenis.min.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   </body>
 </html>

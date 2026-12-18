@@ -1,9 +1,17 @@
 ---
 layout: default
 ---
-<h1>{{ page.title }}</h1>
-{% if page.subtitle %}
-  <p class="muted">{{ page.subtitle }}</p>
-{% endif %}
-<div class="hr"></div>
+{% if page.count_from %}{% assign n = site.data[page.count_from].size %}{% endif %}
+<section class="page-hero wrap">
+  <div class="page-hero-top mono">
+    <span>({{ page.index }})</span>
+    <span>{{ page.kicker }}</span>
+    <span class="hide-sm">Tyler Forgione — {{ site.time | date: "%Y" }}</span>
+  </div>
+  <h1 class="page-title" data-split>{{ page.title }}{% if n %}<sup class="mono">({% if n < 10 %}0{% endif %}{{ n }})</sup>{% endif %}</h1>
+  {% if page.subtitle %}
+    <p class="page-sub" data-reveal>{{ page.subtitle }}</p>
+  {% endif %}
+</section>
+
 {{ content }}

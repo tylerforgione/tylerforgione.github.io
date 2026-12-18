@@ -1,59 +1,59 @@
+# Card media, first match wins:
+#   image:  path to a screenshot/photo, e.g. /assets/images/projects/blend.jpg
+#   figure: a generated chart in _includes/figures/ (see _scripts/make_figures.py)
+#   neither: a plain placeholder
 - title: "License Plate Recognition with YOLOv11 + CRNN"
+  short: "License Plate Recognition"
   area: "Computer Vision"
   year: 2026
   status: "Completed"
   featured: true
+  figure: alpr
   description: "Used YOLOv11 to detect license plates in cluttered street scenes and then trained a bidirectional LSTM to read the license plate characters."
   methods: ["PyTorch", "YOLOv11", "CRNN", "CTC", "OpenCV"]
   links:
     code: "https://github.com/tylerforgione/alpr"
     demo: null
-    paper: null
+    paper: "/assets/pdfs/ALPR.pdf"
 
 - title: "Latent Semantic Analysis"
+  short: "Latent Semantic Analysis"
   area: "NLP"
   year: 2025
   status: "Completed"
   featured: true
-  description: "Implemented Latent Semantic Analysis from scratch by computing pointwise mutual information on a word co-occurence matrix and then performing singular value decomposition."
+  figure: lsa
+  description: "Implemented Latent Semantic Analysis from scratch by computing pointwise mutual information on a word co-occurrence matrix and then performing singular value decomposition."
   methods: ["Python", "Sparse Matrices", "PMI", "SVD"]
   links:
     code: "https://github.com/tylerforgione/PointwiseMutualInfo"
     demo: null
-    paper: null
+    paper: "/assets/pdfs/LSA.pdf"
 
-- title: "Modeling Expected Goals in NHL Hockey Using Public Play-by-Play Data "
-  area: "Statistics & Analytics"
+- title: "Modeling Expected Goals in NHL Hockey Using Public Play-by-Play Data"
+  short: "Expected Goals (xG) in the NHL"
+  area: "Sports Analytics"
   year: 2026
   status: "Completed"
   featured: true
+  figure: xg
   description: "Training a Histogram-based Gradient Boosting classifier to model expected goals in the past 3 seasons of NHL hockey."
-  methods: ["Python", "Numpy", "Pandas", "nhlpy"]
+  methods: ["Python", "NumPy", "Pandas", "nhlpy"]
   links:
     code: "https://github.com/tylerforgione/xg"
     demo: null
-    paper: null
+    paper: "/assets/pdfs/xG.pdf"
 
-- title: "YouTube Thumbnail Blender"
-  area: "Computer Vision"
-  year: 2025
-  status: "Project"
-  featured: false
-  description: "Simple script that, when passed a YouTube channel ID, computes the pverlap of all the thumbnails. Uses alignment if user so chooses."
-  methods: ["Python", "CV2"]
-  links:
-    code: "https://github.com/tylerforgione/thumbnail-blend"
-    demo: null
-    paper: null
-
-- title: "Raytracer (Jamis Buck Book)"
-  area: "Graphics"
+- title: "Kernelith: a GPU Compute Runtime on Direct3D 12"
+  short: "Kernelith"
+  area: "Systems"
   year: 2026
   status: "In progress"
   featured: false
-  description: 'Jamis Buck''s "The Raytracer Challenge" done in Rust'
-  methods: ["Rust"]
+  figure: kernelith
+  description: "A small GPU compute runtime in C# on Direct3D 12: wrappers for devices, buffers and command lists, HLSL compilation through DXC with a shader cache, GPU timestamp timers, and benchmarked kernels for vector addition and parallel reduction (a shared-memory tree and a wave-intrinsic version)."
+  methods: ["C#", ".NET 10", "Direct3D 12", "HLSL", "DXC"]
   links:
-    code: "https://github.com/tylerforgione/raytracer"
+    code: "https://github.com/tylerforgione/Kernelith"
     demo: null
     paper: null

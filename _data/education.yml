@@ -1,0 +1,31 @@
+degrees:
+  - degree: "B.Sc. Computer Science"
+    school: "McGill University"
+    status: "In progress"
+    when: "Sep 2025 — May 2027"
+  - degree: "B.Sc. Honours Psychology"
+    school: "McGill University, minor in Computer Science"
+    status: "Completed"
+    when: "Sep 2022 — May 2025"
+
+completed:
+  - { code: "COMP 206", name: "Introduction to Software Systems" }
+  - { code: "COMP 250", name: "Introduction to Computer Science" }
+  - { code: "COMP 251", name: "Algorithms & Data Structures" }
+  - { code: "COMP 273", name: "Introduction to Computer Systems" }
+  - { code: "COMP 302", name: "Programming Languages and Paradigms" }
+  - { code: "COMP 303", name: "Software Design" }
+  - { code: "COMP 310", name: "Operating Systems" }
+  - { code: "COMP 322", name: "Introduction to C++" }
+  - { code: "COMP 330", name: "Theory of Computation" }
+  - { code: "COMP 520", name: "Compiler Design" }
+  - { code: "COMP 546", name: "Computational Perception" }
+  - { code: "COMP 550", name: "Natural Language Processing" }
+  - { code: "COMP 551", name: "Applied Machine Learning" }
+  - { code: "COMP 559", name: "Computer Animation" }
+  - { code: "MATH 222", name: "Calculus 3" }
+  - { code: "MATH 240", name: "Discrete Structures" }
+  - { code: "MATH 323", name: "Probability" }
+
+# Add courses you're currently taking here; the section hides itself when empty.
+ongoing: []
