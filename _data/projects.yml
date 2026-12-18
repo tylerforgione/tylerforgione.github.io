@@ -44,20 +44,6 @@
     demo: null
     paper: "/assets/pdfs/xG.pdf"
 
-- title: "YouTube Thumbnail Blender"
-  short: "Thumbnail Blender"
-  area: "Computer Vision"
-  year: 2025
-  status: "Side project"
-  featured: false
-  image: null
-  description: "Simple script that, when passed a YouTube channel ID, computes the overlap of all the thumbnails. Uses alignment if the user so chooses."
-  methods: ["Python", "OpenCV"]
-  links:
-    code: "https://github.com/tylerforgione/thumbnail-blend"
-    demo: null
-    paper: null
-
 - title: "Kernelith: a GPU Compute Runtime on Direct3D 12"
   short: "Kernelith"
   area: "Systems"
