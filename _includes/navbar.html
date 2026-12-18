@@ -1,18 +1,40 @@
-<header class="navbar">
-    <div class="container">
-      <div class="nav-inner">
-        <div class="brand">
-          <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
-          <small>McGill · ML / NLP / CV </small>
-        </div>
-        <nav class="navlinks">
-          <a href="{{ '/' | relative_url }}">About</a>
-          <a href="{{ '/projects/' | relative_url }}">Projects</a>
-          <a href="{{ '/papers/' | relative_url }}">Papers</a>
-          <a href="{{ '/education/' | relative_url }}">Education</a>
-          <a href="{{ '/experience/' | relative_url }}">Experience</a>
-          <a href="{{ '/cv/' | relative_url }}">CV</a>
-        </nav>
-      </div>
-    </div>
-  </header>  
+<header class="site-header">
+  <a class="brand" href="{{ '/' | relative_url }}" aria-label="Tyler Forgione, home">
+    <span class="brand-mark">TF</span>
+    <span class="brand-name">Tyler Forgione</span>
+  </a>
+
+  <div class="header-meta mono" aria-hidden="true">
+    <span>Montréal, QC</span>
+    <span class="header-clock" data-clock>--:--:--</span>
+  </div>
+
+  <nav class="nav" aria-label="Primary">
+    {% for item in site.data.nav %}
+      {% assign active = false %}
+      {% if page.url == item.url %}{% assign active = true %}{% endif %}
+      <a href="{{ item.url | relative_url }}" class="nav-link{% if active %} is-active{% endif %}"{% if active %} aria-current="page"{% endif %}>
+        <span class="nav-idx mono">0{{ forloop.index }}</span><span class="nav-txt" data-text="{{ item.title }}">{{ item.title }}</span>
+      </a>
+    {% endfor %}
+  </nav>
+
+  <button class="menu-btn mono" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-btn-open">Menu</span><span class="menu-btn-close">Close</span>
+  </button>
+</header>
+
+<div class="menu" id="menu" aria-label="Menu">
+  <nav class="menu-links">
+    {% for item in site.data.nav %}
+      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %} style="--i: {{ forloop.index0 }}">
+        <span class="mono">0{{ forloop.index }}</span>{{ item.title }}
+      </a>
+    {% endfor %}
+  </nav>
+  <div class="menu-foot mono">
+    <a href="https://github.com/tylerforgione" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/tyler-forgione" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:tyler.forgione26@gmail.com">Email</a>
+  </div>
+</div>

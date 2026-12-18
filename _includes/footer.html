@@ -1,10 +1,48 @@
-<footer class="footer">
-    <p>
-      © {{ site.time | date: "%Y" }} {{ site.title }} ·
-      <a href="https://github.com/tylerforgione" target="_blank" rel="noopener">GitHub</a> ·
-      <a href="https://www.linkedin.com/in/tyler-forgione" target="_blank" rel="noopener">LinkedIn</a> ·
-      <a href="mailto:tyler.forgione@mail.mcgill.ca">School Email</a> ·
-      <a href="mailto:tyler.forgione26@gmail.com">Personal Email</a>
-    </p>
-  </footer>
-  
+<footer class="site-footer">
+  <div class="footer-marquee" aria-hidden="true">
+    <div class="marquee-track" data-marquee data-speed="0.6">
+      {% for i in (1..4) %}<span>Get in touch <i>✳</i> Say hello <i>✳</i></span>{% endfor %}
+    </div>
+  </div>
+
+  <div class="footer-main wrap">
+    <div class="footer-cta">
+      <p class="label mono">(Contact)</p>
+      <h2 class="footer-title">Have an idea, a role, or a <em>hot take</em> on hockey stats?</h2>
+      <a class="footer-email" href="mailto:tyler.forgione26@gmail.com" data-cursor="Write">
+        <span>tyler.forgione26@gmail.com</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </a>
+    </div>
+
+    <div class="footer-cols">
+      <div>
+        <p class="label mono">Elsewhere</p>
+        <ul class="footer-list">
+          <li><a href="https://github.com/tylerforgione" target="_blank" rel="noopener" class="u-link">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/tyler-forgione" target="_blank" rel="noopener" class="u-link">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label mono">Email</p>
+        <ul class="footer-list">
+          <li><a href="mailto:tyler.forgione26@gmail.com" class="u-link">Personal</a></li>
+          <li><a href="mailto:tyler.forgione@mail.mcgill.ca" class="u-link">School</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label mono">Pages</p>
+        <ul class="footer-list">
+          {% for item in site.data.nav %}<li><a href="{{ item.url | relative_url }}" class="u-link">{{ item.title }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom wrap mono">
+    <span>© {{ site.time | date: "%Y" }} Tyler Forgione</span>
+    <span class="hide-sm">Press <kbd>G</kbd> for the grid</span>
+    <span><span data-clock>--:--:--</span> in Montréal</span>
+    <button type="button" class="to-top" data-to-top>Back to top ↑</button>
+  </div>
+</footer>

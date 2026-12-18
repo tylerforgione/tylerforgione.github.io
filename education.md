@@ -1,41 +1,56 @@
 ---
 layout: page
 title: Education
-subtitle: "Academic background and selected coursework."
+page_id: education
+index: "04"
+kicker: "Academic background"
+subtitle: "Two degrees at McGill: first the mind, now the machine."
 ---
+{% assign ed = site.data.education %}
+<section class="degrees wrap">
+  {% for d in ed.degrees %}
+    <article class="degree" data-reveal>
+      <p class="degree-idx mono">({% if forloop.index < 10 %}0{% endif %}{{ forloop.index }})</p>
+      <h2 class="degree-title">{{ d.degree }}</h2>
+      <p class="degree-school"><em>{{ d.school }}</em></p>
+      <p class="degree-meta mono">
+        <span class="status{% if d.status == 'In progress' %} status--live{% endif %}">{{ d.status }}</span>
+        {% if d.when %}<span>{{ d.when }}</span>{% endif %}
+      </p>
+    </article>
+  {% endfor %}
+</section>
 
-<div class="card">
-  <h3>McGill University</h3>
-  <div class="meta-row">
-    <span><strong>Degree:</strong> B.Sc. (Computer Science)</span>
-    <span><strong>Status:</strong> In progress</span>
-    <span><strong>Expected Graduation:</strong> May 2027</span>
+<section class="courses wrap">
+  <div class="section-head">
+    <p class="label mono" data-reveal>Coursework</p>
+    <h2 class="section-title" data-split>Completed <em>courses</em><sup class="mono">({{ ed.completed.size }})</sup></h2>
   </div>
+  <ul class="course-grid">
+    {% for c in ed.completed %}
+      {% assign dept = c.code | split: " " | first %}
+      <li class="course course--{{ dept | downcase }}" data-reveal style="--d: {{ forloop.index0 | modulo: 4 }}">
+        <span class="course-dept mono">{{ dept }}</span>
+        <span class="course-num">{{ c.code | split: " " | last }}</span>
+        <span class="course-name">{{ c.name }}</span>
+      </li>
+    {% endfor %}
+  </ul>
 
-  <h3 style="margin-top:18px;">Completed Courses</h3>
-
-  <div class="tags">
-    <span class="tag">COMP206 - Introduction to Software Systems</span>
-    <span class="tag">COMP250 - Introduction to Computer Science</span>
-    <span class="tag">COMP251 - Algorithms & Data Structures</span>
-    <span class="tag">COMP273 - Introduction to Computer Systems</span>
-    <span class="tag">COMP302 - Programming Languages and Paradigms</span>
-    <span class="tag">COMP303 - Software Design</span>
-    <span class="tag">COMP310 - Operating Systems</span>
-    <span class="tag">COMP322 - Introduction to C++</span>
-    <span class="tag">COMP546 - Computational Perception</span>
-    <span class="tag">COMP551 - Applied Machine Learning</span>
-    <span class="tag">MATH222 - Calculus 3</span>
-    <span class="tag">MATH240 - Discrete Structures</span>
-    <span class="tag">MATH323 - Probability</span>
-    <span class="tag">COMP330 - Theory of Computation</span>
-    <span class="tag">COMP520 - Compiler Design</span>
-    <span class="tag">COMP550 - Natural Language Processing</span>
-    <span class="tag">COMP559 - Computer Animation</span>
-  </div>
-
-  <h3 style="margin-top:18px;">Ongoing Courses</h3>
-
-  <div class="tags">
-  </div>
-</div>
+  {% if ed.ongoing and ed.ongoing.size > 0 %}
+    <div class="section-head">
+      <p class="label mono" data-reveal>This term</p>
+      <h2 class="section-title" data-split>In <em>progress</em></h2>
+    </div>
+    <ul class="course-grid">
+      {% for c in ed.ongoing %}
+        {% assign dept = c.code | split: " " | first %}
+        <li class="course course--live" data-reveal>
+          <span class="course-dept mono">{{ dept }}</span>
+          <span class="course-num">{{ c.code | split: " " | last }}</span>
+          <span class="course-name">{{ c.name }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>

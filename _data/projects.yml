@@ -1,57 +1,68 @@
+# art: which generated illustration to show (alpr, lsa, xg, blend, raytracer).
 - title: "License Plate Recognition with YOLOv11 + CRNN"
+  short: "License Plate Recognition"
   area: "Computer Vision"
   year: 2026
   status: "Completed"
   featured: true
+  art: alpr
   description: "Used YOLOv11 to detect license plates in cluttered street scenes and then trained a bidirectional LSTM to read the license plate characters."
   methods: ["PyTorch", "YOLOv11", "CRNN", "CTC", "OpenCV"]
   links:
     code: "https://github.com/tylerforgione/alpr"
     demo: null
-    paper: null
+    paper: "/assets/pdfs/ALPR.pdf"
 
 - title: "Latent Semantic Analysis"
+  short: "Latent Semantic Analysis"
   area: "NLP"
   year: 2025
   status: "Completed"
   featured: true
-  description: "Implemented Latent Semantic Analysis from scratch by computing pointwise mutual information on a word co-occurence matrix and then performing singular value decomposition."
+  art: lsa
+  description: "Implemented Latent Semantic Analysis from scratch by computing pointwise mutual information on a word co-occurrence matrix and then performing singular value decomposition."
   methods: ["Python", "Sparse Matrices", "PMI", "SVD"]
   links:
     code: "https://github.com/tylerforgione/PointwiseMutualInfo"
     demo: null
-    paper: null
+    paper: "/assets/pdfs/LSA.pdf"
 
-- title: "Modeling Expected Goals in NHL Hockey Using Public Play-by-Play Data "
-  area: "Statistics & Analytics"
+- title: "Modeling Expected Goals in NHL Hockey Using Public Play-by-Play Data"
+  short: "Expected Goals (xG) in the NHL"
+  area: "Sports Analytics"
   year: 2026
   status: "Completed"
   featured: true
+  art: xg
   description: "Training a Histogram-based Gradient Boosting classifier to model expected goals in the past 3 seasons of NHL hockey."
-  methods: ["Python", "Numpy", "Pandas", "nhlpy"]
+  methods: ["Python", "NumPy", "Pandas", "nhlpy"]
   links:
     code: "https://github.com/tylerforgione/xg"
     demo: null
-    paper: null
+    paper: "/assets/pdfs/xG.pdf"
 
 - title: "YouTube Thumbnail Blender"
+  short: "Thumbnail Blender"
   area: "Computer Vision"
   year: 2025
-  status: "Project"
+  status: "Side project"
   featured: false
-  description: "Simple script that, when passed a YouTube channel ID, computes the pverlap of all the thumbnails. Uses alignment if user so chooses."
-  methods: ["Python", "CV2"]
+  art: blend
+  description: "Simple script that, when passed a YouTube channel ID, computes the overlap of all the thumbnails. Uses alignment if the user so chooses."
+  methods: ["Python", "OpenCV"]
   links:
     code: "https://github.com/tylerforgione/thumbnail-blend"
     demo: null
     paper: null
 
-- title: "Raytracer (Jamis Buck Book)"
+- title: "Raytracer (The Ray Tracer Challenge)"
+  short: "Raytracer in Rust"
   area: "Graphics"
   year: 2026
   status: "In progress"
   featured: false
-  description: 'Jamis Buck''s "The Raytracer Challenge" done in Rust'
+  art: raytracer
+  description: "Jamis Buck's \"The Ray Tracer Challenge\", worked through in Rust."
   methods: ["Rust"]
   links:
     code: "https://github.com/tylerforgione/raytracer"
