@@ -21,7 +21,7 @@ layout: default
     </p>
     <div class="hero-fig mono hero-fade">
       <span>fig. 01</span>
-      <span>Gradient field — follows your cursor</span>
+      <span>Gradient field</span>
     </div>
     <a class="hero-scroll mono hero-fade" href="#about">Scroll <span aria-hidden="true">↓</span></a>
   </div>
@@ -72,16 +72,15 @@ layout: default
     <a class="u-link mono" href="{{ '/projects/' | relative_url }}" data-reveal>All projects ({{ site.data.projects.size }}) →</a>
   </div>
 
-  <ol class="work-list" data-preview-list>
+  <ol class="work-list">
     {% for p in featured %}
       <li class="work-row" data-reveal data-art="{{ p.art }}">
-        <a href="{{ p.links.code }}" target="_blank" rel="noopener" data-cursor="Code">
+        <a href="{{ p.links.code }}" target="_blank" rel="noopener">
           <span class="work-idx mono">0{{ forloop.index }}</span>
           <span class="work-title">{{ p.short | default: p.title }}</span>
           <span class="work-area mono">{{ p.area }}</span>
           <span class="work-year mono">{{ p.year }}</span>
           <span class="work-arrow" aria-hidden="true">↗</span>
-          <span class="work-art-inline" aria-hidden="true">{% include art/{{ p.art }}.html %}</span>
         </a>
       </li>
     {% endfor %}
@@ -99,7 +98,7 @@ layout: default
     <div class="writing-grid">
       {% assign papers = site.data.papers | sort: "year" | reverse %}
       {% for w in papers limit: 3 %}
-        <a class="paper-card" href="{{ w.pdf | relative_url }}" target="_blank" rel="noopener" data-reveal data-cursor="Read" style="--d: {{ forloop.index0 }}">
+        <a class="paper-card" href="{{ w.pdf | relative_url }}" target="_blank" rel="noopener" data-reveal style="--d: {{ forloop.index0 }}">
           <span class="paper-card-top mono"><span>No. 0{{ forloop.index }}</span><span>{{ w.year }}</span></span>
           <span class="paper-card-title">{{ w.title }}</span>
           <span class="paper-card-abs">{{ w.abstract | truncatewords: 26 }}</span>

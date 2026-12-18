@@ -7,7 +7,7 @@ kicker: "Résumé & profiles"
 subtitle: "The one-page version of everything on this site."
 ---
 <section class="cv wrap">
-  <a class="cv-download" href="{{ '/assets/pdfs/tyler_forgione_cv.pdf' | relative_url }}" target="_blank" rel="noopener" data-cursor="Open" data-reveal>
+  <a class="cv-download" href="{{ '/assets/pdfs/tyler_forgione_cv.pdf' | relative_url }}" target="_blank" rel="noopener" data-reveal>
     <span class="cv-download-label mono">PDF · 1 page</span>
     <span class="cv-download-text">Open <em>the</em> CV</span>
     <span class="cv-download-arrow" aria-hidden="true">↗</span>
@@ -15,7 +15,7 @@ subtitle: "The one-page version of everything on this site."
 
   <div class="cv-grid">
     <div class="cv-preview" data-reveal>
-      <a href="{{ '/assets/pdfs/tyler_forgione_cv.pdf' | relative_url }}" target="_blank" rel="noopener" data-cursor="Open">
+      <a href="{{ '/assets/pdfs/tyler_forgione_cv.pdf' | relative_url }}" target="_blank" rel="noopener">
         <img src="{{ '/assets/images/cv-preview.webp' | relative_url }}" width="935" height="1210" loading="lazy" alt="Preview of the first page of Tyler Forgione's CV" />
       </a>
     </div>

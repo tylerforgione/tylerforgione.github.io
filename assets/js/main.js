@@ -227,7 +227,6 @@
   var cursor = $(".cursor");
   if (cursor && finePointer && !reduceMotion) {
     doc.classList.add("has-cursor");
-    var label = $(".cursor-label", cursor);
     var cx = mouse.x, cy = mouse.y;
     cursor.classList.add("is-hidden");
     onTick(function () {
@@ -237,44 +236,11 @@
       cursor.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
     });
     document.addEventListener("pointerover", function (e) {
-      var t = e.target.closest ? e.target.closest("a, button, summary, [data-cursor]") : null;
-      if (!t) { cursor.classList.remove("is-link", "has-label"); return; }
-      var txt = t.getAttribute("data-cursor");
-      cursor.classList.toggle("has-label", !!txt);
-      cursor.classList.toggle("is-link", !txt);
-      if (txt) label.textContent = txt;
+      var t = e.target.closest ? e.target.closest("a, button, summary") : null;
+      cursor.classList.toggle("is-link", !!t);
     });
     document.documentElement.addEventListener("pointerleave", function () { cursor.classList.add("is-hidden"); });
     document.documentElement.addEventListener("pointerenter", function () { cursor.classList.remove("is-hidden"); });
-  }
-
-  /* ---------------------------------------------------------------- work list floating previews */
-  var list = $("[data-preview-list]");
-  if (list && finePointer) {
-    var rows = $$(".work-row", list);
-    var active = null, px = mouse.x, py = mouse.y, rot = 0;
-    rows.forEach(function (row) {
-      row.addEventListener("pointerenter", function () {
-        if (active) active.classList.remove("is-hover");
-        active = row;
-        px = mouse.x; py = mouse.y;
-        row.classList.add("is-hover");
-      });
-      row.addEventListener("pointerleave", function () {
-        row.classList.remove("is-hover");
-        if (active === row) active = null;
-      });
-    });
-    onTick(function () {
-      if (!active) return;
-      var nx = lerp(px, mouse.x, 0.14), ny = lerp(py, mouse.y, 0.14);
-      rot = lerp(rot, Math.max(-12, Math.min(12, (nx - px) * 0.6)), 0.12);
-      px = nx; py = ny;
-      var art = active.querySelector(".work-art-inline");
-      art.style.setProperty("--px", px.toFixed(1) + "px");
-      art.style.setProperty("--py", py.toFixed(1) + "px");
-      art.style.setProperty("--pr", rot.toFixed(2) + "deg");
-    });
   }
 
   /* ---------------------------------------------------------------- project filters */

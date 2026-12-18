@@ -29,7 +29,7 @@ bundle install
 bundle exec jekyll serve
 ```
 
-Then open http://localhost:4000. Press `G` on any page to toggle the layout grid.
+Then open http://localhost:4000. (Easter egg: pressing `G` toggles the layout grid.)
 
 ## Stack
 

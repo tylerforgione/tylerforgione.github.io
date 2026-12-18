@@ -20,7 +20,7 @@ subtitle: "Models, systems and small experiments: computer vision, language, spo
   <div class="project-grid">
     {% for p in site.data.projects %}
       <article class="project" data-area="{{ p.area | slugify }}" data-reveal>
-        <a class="project-media" href="{{ p.links.code }}" target="_blank" rel="noopener" data-cursor="Code" aria-label="{{ p.title }}: source code">
+        <a class="project-media" href="{{ p.links.code }}" target="_blank" rel="noopener" aria-label="{{ p.title }}: source code">
           {% include art/{{ p.art }}.html %}
         </a>
         <div class="project-body">
