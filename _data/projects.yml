@@ -1,11 +1,14 @@
-# art: which generated illustration to show (alpr, lsa, xg, blend, raytracer).
+# Card media, first match wins:
+#   image:  path to a screenshot/photo, e.g. /assets/images/projects/blend.jpg
+#   figure: a generated chart in _includes/figures/ (see _scripts/make_figures.py)
+#   neither: a plain placeholder
 - title: "License Plate Recognition with YOLOv11 + CRNN"
   short: "License Plate Recognition"
   area: "Computer Vision"
   year: 2026
   status: "Completed"
   featured: true
-  art: alpr
+  figure: alpr
   description: "Used YOLOv11 to detect license plates in cluttered street scenes and then trained a bidirectional LSTM to read the license plate characters."
   methods: ["PyTorch", "YOLOv11", "CRNN", "CTC", "OpenCV"]
   links:
@@ -19,7 +22,7 @@
   year: 2025
   status: "Completed"
   featured: true
-  art: lsa
+  figure: lsa
   description: "Implemented Latent Semantic Analysis from scratch by computing pointwise mutual information on a word co-occurrence matrix and then performing singular value decomposition."
   methods: ["Python", "Sparse Matrices", "PMI", "SVD"]
   links:
@@ -33,7 +36,7 @@
   year: 2026
   status: "Completed"
   featured: true
-  art: xg
+  figure: xg
   description: "Training a Histogram-based Gradient Boosting classifier to model expected goals in the past 3 seasons of NHL hockey."
   methods: ["Python", "NumPy", "Pandas", "nhlpy"]
   links:
@@ -47,7 +50,7 @@
   year: 2025
   status: "Side project"
   featured: false
-  art: blend
+  image: null
   description: "Simple script that, when passed a YouTube channel ID, computes the overlap of all the thumbnails. Uses alignment if the user so chooses."
   methods: ["Python", "OpenCV"]
   links:
@@ -55,16 +58,16 @@
     demo: null
     paper: null
 
-- title: "Raytracer (The Ray Tracer Challenge)"
-  short: "Raytracer in Rust"
-  area: "Graphics"
+- title: "Kernelith: a GPU Compute Runtime on Direct3D 12"
+  short: "Kernelith"
+  area: "Systems"
   year: 2026
   status: "In progress"
   featured: false
-  art: raytracer
-  description: "Jamis Buck's \"The Ray Tracer Challenge\", worked through in Rust."
-  methods: ["Rust"]
+  figure: kernelith
+  description: "A small GPU compute runtime in C# on Direct3D 12: wrappers for devices, buffers and command lists, HLSL compilation through DXC with a shader cache, GPU timestamp timers, and benchmarked kernels for vector addition and parallel reduction (a shared-memory tree and a wave-intrinsic version)."
+  methods: ["C#", ".NET 10", "Direct3D 12", "HLSL", "DXC"]
   links:
-    code: "https://github.com/tylerforgione/raytracer"
+    code: "https://github.com/tylerforgione/Kernelith"
     demo: null
     paper: null

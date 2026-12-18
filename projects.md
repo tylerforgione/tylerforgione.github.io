@@ -20,9 +20,15 @@ subtitle: "Models, systems and small experiments: computer vision, language, spo
   <div class="project-grid">
     {% for p in site.data.projects %}
       <article class="project" data-area="{{ p.area | slugify }}" data-reveal>
-        <a class="project-media" href="{{ p.links.code }}" target="_blank" rel="noopener" aria-label="{{ p.title }}: source code">
-          {% include art/{{ p.art }}.html %}
-        </a>
+        <figure class="project-media">
+          {% if p.image %}
+            <img src="{{ p.image | relative_url }}" alt="{{ p.title }}" loading="lazy" />
+          {% elsif p.figure %}
+            {% include figures/{{ p.figure }}.svg %}
+          {% else %}
+            <div class="project-ph" aria-hidden="true"><span class="mono">Preview coming soon</span></div>
+          {% endif %}
+        </figure>
         <div class="project-body">
           <div class="project-meta mono">
             <span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
